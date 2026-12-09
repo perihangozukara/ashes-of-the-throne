@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The World · Ashes of the Throne</title>
+<meta name="description" content="Eldoria and its eight realms.">
+<meta name="theme-color" content="#07060a">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/site.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='14' fill='%2307060a' stroke='%23c9a24b'/%3E%3Cpath d='M16 7 L23 21 H9 Z' fill='none' stroke='%23e8c77a' stroke-width='1.5'/%3E%3C/svg%3E">
+</head>
+<body data-page="world">
+<canvas id="embers" aria-hidden="true"></canvas>
+<div id="glow" aria-hidden="true"></div>
+<header class="site">
+  <a class="brand" href="index.html" aria-label="Ashes of the Throne, home"><span data-symbol="sun"></span><span>ASHES <span class="long">OF THE THRONE</span></span></a>
+  <nav class="main" aria-label="Main">
+    <a href="index.html#chapters">Chapters</a>
+    <a href="characters.html">Characters</a>
+    <a href="world.html" aria-current="page">World</a>
+  </nav>
+</header>
+<main>
+  <section class="section" style="padding-top:8rem">
+    <div class="wrap">
+      <div class="eyebrow">The continent of Eldoria</div>
+      <h2>The Eight Realms</h2>
+      <p class="lede">A world divided by crowns, faith and ambition. Choose a realm on the map.</p>
+      <div class="map-wrap reveal" id="map" style="margin-top:2rem"><img src="assets/img/harita.webp" alt="Map of Eldoria and its eight realms"></div>
+      <div class="realm-info" id="realm-info" aria-live="polite"></div>
+      <div class="realm-list" id="realm-list"></div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="wrap">
+      <div class="eyebrow">Faith</div>
+      <h2>Three faiths, three books</h2>
+      <p class="lede">Each faith keeps one sacred book, and each believes its own book is the whole of the truth.</p>
+      <div class="faiths" style="margin-top:2rem">
+        <div class="faith reveal"><div class="img"><img src="assets/img/inanc-isik.webp" alt="" loading="lazy"></div><div class="body"><span data-symbol="sun"></span><div><h3>The Light</h3><p>The sun with a spiral at its heart: creation, light and order.</p></div></div></div>
+        <div class="faith reveal"><div class="img"><img src="assets/img/inanc-ay.webp" alt="" loading="lazy"></div><div class="body"><span data-symbol="moon"></span><div><h3>The Moon</h3><p>The crescent and the ring that never closes: time, death and return.</p></div></div></div>
+        <div class="faith reveal"><div class="img"><img src="assets/img/inanc-kok.webp" alt="" loading="lazy"></div><div class="body"><span data-symbol="root"></span><div><h3>The Root</h3><p>The tree whose roots mirror its branches: nature, life and the ancestors.</p></div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top:2rem">
+    <div class="wrap">
+      <div class="eyebrow">Places</div>
+      <h2>Where the story walks</h2>
+      <div class="places" style="margin-top:2rem">
+        <div class="place reveal"><img src="assets/img/yer-baskent.webp" alt="" loading="lazy"><span>Aurelion<small>the golden capital</small></span></div>
+        <div class="place reveal"><img src="assets/img/yer-teras.webp" alt="" loading="lazy"><span>The private terrace<small>where a mountain flower grew</small></span></div>
+        <div class="place reveal"><img src="assets/img/yer-kutsal-sehir.webp" alt="" loading="lazy"><span>The holy city of Varyn<small>granite, lanterns, rain</small></span></div>
+        <div class="place reveal"><img src="assets/img/yer-arsiv.webp" alt="" loading="lazy"><span>The sacred archive<small>one candle, one book</small></span></div>
+        <div class="place reveal"><img src="assets/img/yer-kopru.webp" alt="" loading="lazy"><span>The old stone bridge<small>where the box was first unwrapped</small></span></div>
+        <div class="place reveal"><img src="assets/img/yer-kale.webp" alt="" loading="lazy"><span>The castle of the North<small>seat of King Kael</small></span></div>
+      </div>
+    </div>
+  </section>
+</main>
+<footer class="site">
+  <div class="brand"><span data-symbol="root"></span>ASHES OF THE THRONE</div>
+  Written with the help of AI, based on the Ashes of the Throne video series.<br>
+  Book One · Chapters I–II
+</footer>
+<script src="assets/js/chapters.js"></script>
+<script src="assets/js/realms.js"></script>
+<script src="assets/js/sound.js"></script>
+<script src="assets/js/site.js"></script>
+</body>
+</html>
