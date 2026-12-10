@@ -503,7 +503,20 @@
   if (header && S && S.supported) {
     var sb = document.createElement("button");
     sb.className = "sound-btn"; sb.type = "button";
-    function paint() { var o = S.isOn(); sb.classList.toggle("on", o); sb.setAttribute("aria-pressed", o); sb.setAttribute("aria-label", o ? "Sound off" : "Sound on"); sb.innerHTML = '<span class="bars"><i></i><i></i><i></i></span><span class="lbl">' + (o ? "Sound" : "Silent") + "</span>"; }
+    // ana sayfa teması (Flow Music, "Ashes of the Throne"): ses açıkken çalar, kapanınca susar
+    var theme = null, themeT = 0;
+    function themeSync(on) {
+      if (page !== "home") return;
+      if (!theme) { theme = new Audio("assets/audio/ana-tema.mp3"); theme.loop = true; theme.volume = 0; }
+      cancelAnimationFrame(themeT);
+      var from = theme.volume, to = on ? .55 : 0, t0 = performance.now(), ms = on ? 3000 : 900;
+      if (on && theme.paused) { var pr = theme.play(); if (pr && pr.catch) pr.catch(function () {}); }
+      (function step(now) {
+        var k = Math.min(1, (now - t0) / ms); theme.volume = from + (to - from) * k;
+        if (k < 1) themeT = requestAnimationFrame(step); else if (!on) theme.pause();
+      })(t0);
+    }
+    function paint() { var o = S.isOn(); themeSync(o); sb.classList.toggle("on", o); sb.setAttribute("aria-pressed", o); sb.setAttribute("aria-label", o ? "Sound off" : "Sound on"); sb.innerHTML = '<span class="bars"><i></i><i></i><i></i></span><span class="lbl">' + (o ? "Sound" : "Silent") + "</span>"; }
     window.AOT_paintSound = paint;
     sb.addEventListener("click", function () { if (S.isOn()) S.disable(); else { S.setMood(mood); S.enable(); } paint(); });
     header.appendChild(sb); paint();
