@@ -244,11 +244,58 @@
   /* ---------------- yardımcılar ---------------- */
   var BOOK = window.BOOK || { chapters: [], epigraph: [] };
   function watchUrl(ch) {
-    return ch.watch || "https://www.youtube.com/results?search_query=" + encodeURIComponent("Ashes of the Throne Episode " + ch.n);
+    var B = window.BOOK || {};
+    return ch.watch || B.channel || "https://www.youtube.com/results?search_query=" + encodeURIComponent("Ashes of the Throne");
   }
+  function watchLabel(ch) { return ch.watch ? "\u25B6 Watch " + ch.episode : "\u25B6 Watch the series on YouTube"; }
+  window.AOT_watch = { url: watchUrl, label: watchLabel };
+
   function roman(n) { return ["", "I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X", "XI", "XII"][n] || n; }
   function store(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
   function load(k) { try { return JSON.parse(localStorage.getItem(k)); } catch (e) { return null; } }
+
+  /* ---------------- karakter sözlüğü (metinde adlara dokununca kart) ---------------- */
+  var CODEX = {
+    seraphina: { name: "Seraphina Valtheris", title: "Empress of Aurelion", img: "seraphina", line: "The last princess of a conquered mountain kingdom, now Empress of the golden city.", first: [1, 1] },
+    lucien:    { name: "Lucien Draven", title: "Emperor of Aurelion", img: "lucien", line: "Son of a conqueror, who ended his father's war.", first: [1, 2] },
+    castor:    { name: "Castor Vane", title: "Royal Advisor of Aurelion", img: "castor", line: "Never hurried, never loud, never wrong about a figure.", first: [1, 3] },
+    liora:     { name: "Liora", title: "Handmaiden to the Empress", img: "liora", line: "Quick, clever, and the first to feel when something is wrong.", first: [1, 4] },
+    sebiam:    { name: "Sebiam", title: "Scholar of the sacred archive", img: "sebiam", line: "He read what no one was meant to read.", first: [1, 1] },
+    maren:     { name: "Maren", title: "Healer of the North", img: "maren", line: "A healer who asks why about everything, carrying a box she cannot open.", first: [1, 1] },
+    kael:      { name: "Kael Varyn", title: "King of the North", img: "kael", line: "He speaks little and shows less.", first: [2, 5] }
+  };
+  var NAMEMAP = { "Seraphina Valtheris": "seraphina", "Seraphina": "seraphina", "Lucien Draven": "lucien", "Lucien": "lucien",
+    "Castor Vane": "castor", "Lord Castor": "castor", "Castor": "castor", "Liora": "liora", "Sebiam": "sebiam", "Maren": "maren", "Kael Varyn": "kael", "Kael": "kael" };
+  var NAMERE = /\b(Seraphina Valtheris|Seraphina|Lucien Draven|Lucien|Castor Vane|Lord Castor|Castor|Liora|Sebiam|Maren|Kael Varyn|Kael)\b/g;
+  function linkNames(html) {
+    return html.split(/(<[^>]+>)/).map(function (part) {
+      if (part.charAt(0) === "<") return part;
+      return part.replace(NAMERE, function (m) { return '<button type="button" class="cx" data-c="' + NAMEMAP[m] + '">' + m + "</button>"; });
+    }).join("");
+  }
+  function reachedVal() { return load("aot-reached") || 0; }
+  function markReached(chn, sec) { var v = chn * 100 + sec; if (v > reachedVal()) store("aot-reached", v); }
+  function isUnlocked(key) { var f = CODEX[key].first; return load("aot-reveal-all") || reachedVal() >= f[0] * 100 + f[1]; }
+  window.AOT_reached = reachedVal;
+  var pop = null;
+  function closePop() { if (pop) { pop.remove(); pop = null; } }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest(".cx");
+    if (!b) { if (pop && !(e.target.closest && e.target.closest(".cx-pop"))) closePop(); return; }
+    e.stopPropagation();
+    var c = CODEX[b.getAttribute("data-c")]; if (!c) return;
+    closePop();
+    pop = document.createElement("div"); pop.className = "cx-pop"; pop.setAttribute("role", "dialog");
+    pop.innerHTML = '<img src="' + IMG + c.img + '.webp" alt=""><div><div class="eyebrow">' + c.title + "</div><h4>" + c.name + "</h4><p>" + c.line + '</p><a href="characters.html">All characters \u2192</a></div>';
+    document.body.appendChild(pop);
+    var r = b.getBoundingClientRect(), pw = Math.min(330, window.innerWidth - 24);
+    pop.style.width = pw + "px";
+    pop.style.left = Math.max(12, Math.min(window.innerWidth - pw - 12, r.left + r.width / 2 - pw / 2)) + "px";
+    var top = r.bottom + 10; if (top + 170 > window.innerHeight) top = r.top - 180;
+    pop.style.top = Math.max(12, top) + "px";
+  });
+  document.addEventListener("keydown", function (e) { if (e.key === "Escape") closePop(); });
+  window.addEventListener("scroll", closePop, { passive: true });
 
   /* ================= SAYFALAR ================= */
 
@@ -289,22 +336,38 @@
       ch.sections.forEach(function (s, i) {
         var plate = ch.plates && ch.plates[i];
         html += '<section class="sec" id="s' + (i + 1) + '">';
-        if (plate && i > 0) html += '<div class="plate reveal"><img src="' + IMG + plate + '.webp" alt="" loading="lazy"></div>';
+        var loop = ch.loops && ch.loops[i];
+        if (plate && i > 0) html += '<div class="plate reveal">' + (loop
+          ? '<video muted loop playsinline preload="none" poster="assets/video/' + loop + '.webp" data-src="assets/video/' + loop + '.mp4" aria-hidden="true"></video>'
+          : '<img src="' + IMG + plate + '.webp" alt="" loading="lazy">') + "</div>";
         if (s.label) html += '<div class="sec-mark">' + s.label + "</div>";
-        html += '<div class="sec-body">' + s.html + "</div></section>";
+        html += '<div class="sec-body">' + linkNames(s.html) + "</div></section>";
       });
       $("#reader").innerHTML = html;
       var prev = BOOK.chapters.filter(function (c) { return c.n === ch.n - 1; })[0];
       var next = BOOK.chapters.filter(function (c) { return c.n === ch.n + 1; })[0];
       $("#end").innerHTML = '<div class="end-card reveal"><div class="eyebrow">End of Chapter ' + roman(ch.n) + "</div>" +
-        "<h3>Watch this episode</h3><p class=\"lede\" style=\"margin:0 auto\">" + ch.episode + " of the Ashes of the Throne series tells this chapter on screen.</p>" +
-        '<div class="cta"><a class="btn" href="' + watchUrl(ch) + '" target="_blank" rel="noopener">▶ Watch ' + ch.episode + "</a>" +
+        (ch.watch ? "<h3>Watch this episode</h3><p class=\"lede\" style=\"margin:0 auto\">" + ch.episode + " of the Ashes of the Throne series tells this chapter on screen.</p>"
+          : "<h3>See it on screen</h3><p class=\"lede\" style=\"margin:0 auto\">The Ashes of the Throne series is arriving on YouTube, Short by Short. The full " + ch.episode + " is coming soon.</p>") +
+        '<div class="cta"><a class="btn" href="' + watchUrl(ch) + '" target="_blank" rel="noopener">' + watchLabel(ch) + "</a>" +
         (next ? '<a class="btn ghost" href="read.html?ch=' + next.n + '">Next: ' + next.title + "</a>" : '<a class="btn ghost" href="index.html#chapters">All chapters</a>') +
         "</div></div>" +
         '<div class="ch-nav">' + (prev ? '<a href="read.html?ch=' + prev.n + '">← ' + prev.title + "</a>" : "<span></span>") +
         '<a href="index.html#chapters">Contents</a>' + (next ? '<a href="read.html?ch=' + next.n + '">' + next.title + " →</a>" : "<span></span>") + "</div>";
       scrollLayers = $$("[data-scroll]");
-      plates = reduce ? [] : $$(".plate img");
+      plates = reduce ? [] : $$(".plate img, .plate video");
+      window.AOT_CH = ch;
+      // hareketli sahneler: yalnız görünürken oynar (hareket azaltmada yalnız poster)
+      if (!reduce && "IntersectionObserver" in window) {
+        var vo = new IntersectionObserver(function (es) {
+          es.forEach(function (en) {
+            var v = en.target;
+            if (en.isIntersecting) { if (!v.src) v.src = v.getAttribute("data-src"); var pr = v.play(); if (pr && pr.catch) pr.catch(function () {}); }
+            else if (!v.paused) v.pause();
+          });
+        }, { rootMargin: "100px" });
+        $$(".plate video").forEach(function (v) { vo.observe(v); });
+      }
 
       // sahneye göre atmosfer (yağmur, altın toz, mum, kar...)
       var moods = ch.moods || [];
@@ -313,7 +376,7 @@
         var secs = $$(".sec", $("#reader"));
         var mo = new IntersectionObserver(function (es) {
           es.forEach(function (en) {
-            if (en.isIntersecting) { var i = secs.indexOf(en.target); if (moods[i]) setMood(moods[i]); }
+            if (en.isIntersecting) { var i = secs.indexOf(en.target); if (moods[i]) setMood(moods[i]); markReached(ch.n, i + 1); }
           });
         }, { rootMargin: "-45% 0px -45% 0px" });
         secs.forEach(function (x) { mo.observe(x); });
@@ -321,7 +384,7 @@
 
       // yazı boyu
       var size = load("aot-size") || 1.24;
-      function setSize(v) { size = Math.max(1, Math.min(1.6, v)); document.documentElement.style.setProperty("--read-size", size + "rem"); store("aot-size", size); }
+      function setSize(v) { size = Math.max(1, Math.min(1.6, v)); document.documentElement.style.setProperty("--read-size", size + "rem"); store("aot-size", size); document.dispatchEvent(new Event("aot-size")); }
       setSize(size);
       $("#smaller").onclick = function () { setSize(size - .08); };
       $("#bigger").onclick = function () { setSize(size + .08); };
@@ -357,9 +420,23 @@
   }
 
   if (page === "characters") {
+    function paintLocks() {
+      $$(".char").forEach(function (c) {
+        var k = c.getAttribute("data-key"); if (!k || !CODEX[k]) return;
+        var lock = !isUnlocked(k);
+        c.classList.toggle("locked", lock);
+        var m = $(".lock-msg", c);
+        if (m) m.textContent = "Appears in Chapter " + roman(CODEX[k].first[0]);
+      });
+      var any = $$(".char.locked").length;
+      var rb = $("#reveal-all"); if (rb) rb.hidden = !any;
+    }
+    paintLocks();
+    var rab = $("#reveal-all");
+    if (rab) rab.addEventListener("click", function () { store("aot-reveal-all", true); paintLocks(); });
     $$(".char").forEach(function (c) {
       bindTilt(c, 10);
-      function toggle() { c.classList.toggle("open"); c.setAttribute("aria-pressed", c.classList.contains("open")); }
+      function toggle() { if (c.classList.contains("locked")) return; c.classList.toggle("open"); c.setAttribute("aria-pressed", c.classList.contains("open")); }
       c.addEventListener("click", toggle);
       c.addEventListener("keydown", function (e) { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); toggle(); } });
     });
@@ -386,6 +463,34 @@
       lst.appendChild(l);
     });
     if (REALMS.length) show(0);
+    // Maren'in yolu: okunan kısımlar kadar çizilir (yer yaklaşık; harita metinden)
+    var J = [
+      { x: 35.2, y: 15.6, side: "l", at: 101, t: "The holy city", d: "Chapter I \u00b7 she runs from the city with the box" },
+      { x: 41.6, y: 17.8, side: "r", at: 101, t: "The forest", d: "Chapter I \u00b7 the night escape" },
+      { x: 44.6, y: 24.2, side: "l", at: 202, t: "The old bridge", d: "Chapter II \u00b7 she hides as riders pass" },
+      { x: 46.8, y: 30.2, side: "l", at: 202, t: "The southern valley", d: "Chapter II \u00b7 she turns south and walks" }
+    ];
+    var reached = window.AOT_reached ? window.AOT_reached() : 0;
+    var shown = J.filter(function (p) { return reached >= p.at; });
+    var svgNS = "http://www.w3.org/2000/svg";
+    var jsvg = document.createElementNS(svgNS, "svg");
+    jsvg.setAttribute("class", "journey"); jsvg.setAttribute("viewBox", "0 0 100 100"); jsvg.setAttribute("preserveAspectRatio", "none"); jsvg.setAttribute("aria-hidden", "true");
+    function pathOf(pts) { return pts.map(function (p, i) { return (i ? "L" : "M") + p.x + " " + p.y; }).join(" "); }
+    if (shown.length > 1) {
+      var jp = document.createElementNS(svgNS, "path"); jp.setAttribute("d", pathOf(shown)); jp.setAttribute("class", "j-line"); jp.setAttribute("pathLength", "1"); jsvg.appendChild(jp);
+    }
+    if (shown.length === J.length) {
+      var last = J[J.length - 1], jq = document.createElementNS(svgNS, "path");
+      jq.setAttribute("d", "M" + last.x + " " + last.y + " L51.9 37.2"); jq.setAttribute("class", "j-next"); jsvg.appendChild(jq);
+    }
+    wrap.appendChild(jsvg);
+    shown.forEach(function (p) {
+      var m = document.createElement("span"); m.className = "j-dot" + (p.side === "l" ? " l" : ""); m.style.left = p.x + "%"; m.style.top = p.y + "%";
+      m.innerHTML = "<b>" + p.t + "</b><small>" + p.d + "</small>"; wrap.appendChild(m);
+    });
+    var jn = document.createElement("p"); jn.className = "journey-note";
+    jn.textContent = shown.length ? "The ember line is Maren\u2019s road so far. It grows as you read." : "Read Chapter I, and Maren\u2019s road will appear on this map.";
+    wrap.parentNode.insertBefore(jn, wrap.nextSibling);
   }
 
   /* ---------------- atmosfer katmanı ---------------- */
@@ -399,6 +504,7 @@
     var sb = document.createElement("button");
     sb.className = "sound-btn"; sb.type = "button";
     function paint() { var o = S.isOn(); sb.classList.toggle("on", o); sb.setAttribute("aria-pressed", o); sb.setAttribute("aria-label", o ? "Sound off" : "Sound on"); sb.innerHTML = '<span class="bars"><i></i><i></i><i></i></span><span class="lbl">' + (o ? "Sound" : "Silent") + "</span>"; }
+    window.AOT_paintSound = paint;
     sb.addEventListener("click", function () { if (S.isOn()) S.disable(); else { S.setMood(mood); S.enable(); } paint(); });
     header.appendChild(sb); paint();
     // önceki sayfada ses açıksa, ilk dokunuşta yeniden aç (tarayıcı izni gereği)

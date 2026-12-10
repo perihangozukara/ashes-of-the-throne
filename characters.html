@@ -5,6 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Characters · Ashes of the Throne</title>
 <meta name="description" content="The characters of Ashes of the Throne.">
+<meta property="og:type" content="book">
+<meta property="og:site_name" content="Ashes of the Throne">
+<meta property="og:title" content="Ashes of the Throne · Book One">
+<meta property="og:description" content="A dark fantasy novel: an Empress, three sacred books, and a box that must reach only her. Read it, or listen to it.">
+<meta property="og:image" content="https://perihangozukara.github.io/ashes-of-the-throne/assets/img/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:image" content="https://perihangozukara.github.io/ashes-of-the-throne/assets/img/og.jpg">
 <meta name="theme-color" content="#07060a">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -28,53 +37,54 @@
     <div class="wrap">
       <div class="eyebrow">Dramatis personae</div>
       <h2>Characters</h2>
-      <p class="lede">Touch or click a portrait to turn the card.</p>
+      <p class="lede">Touch or click a portrait to turn the card. Characters reveal themselves as you read.</p>
+      <button class="btn ghost" id="reveal-all" type="button" hidden style="margin-top:.6rem">Reveal all characters (spoilers)</button>
       <div class="cast" style="margin-top:2.4rem">
-    <div class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Seraphina Valtheris: show more">
+    <div data-key="seraphina" class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Seraphina Valtheris: show more">
       <div class="flip">
-        <div class="face front"><img src="assets/img/seraphina.webp" alt="Seraphina Valtheris" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span>
+        <div class="face front"><img src="assets/img/seraphina.webp" alt="Seraphina Valtheris" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span><span class="lock-msg"></span>
           <div class="cap"><div class="eyebrow">Empress of Aurelion</div><h3>Seraphina Valtheris</h3><q>Where else should I be?</q></div></div>
         <div class="face back"><div class="eyebrow">Empress of Aurelion</div><h3>Seraphina Valtheris</h3><p>The last princess of a small mountain kingdom that Aurelion conquered, and now its Empress, five years married to Lucien for love. The people of the golden city adore her; she kneels to speak with them at eye level. Her name has been found where no one expected it.</p><dl><dt>Age</dt><dd>27</dd><dt>Realm</dt><dd>Aurelion</dd><dt>Sign</dt><dd>Turns her ring when she is thinking</dd><dt>First seen</dt><dd>Chapter I</dd></dl></div>
       </div>
     </div>
-    <div class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Lucien Draven: show more">
+    <div data-key="lucien" class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Lucien Draven: show more">
       <div class="flip">
-        <div class="face front"><img src="assets/img/lucien.webp" alt="Lucien Draven" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span>
+        <div class="face front"><img src="assets/img/lucien.webp" alt="Lucien Draven" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span><span class="lock-msg"></span>
           <div class="cap"><div class="eyebrow">Emperor of Aurelion</div><h3>Lucien Draven</h3><q>We do not answer a border threat with blood.</q></div></div>
         <div class="face back"><div class="eyebrow">Emperor of Aurelion</div><h3>Lucien Draven</h3><p>Son of a conqueror, he ended his father's war and won the love of the people he had defeated. Warm, quick to laugh, and marked by the memory of an empire that nearly fell apart when he was a boy.</p><dl><dt>Age</dt><dd>32</dd><dt>Realm</dt><dd>Aurelion</dd><dt>Sign</dt><dd>Rests his forehead against hers</dd><dt>First seen</dt><dd>Chapter I</dd></dl></div>
       </div>
     </div>
-    <div class="char reveal north" tabindex="0" role="button" aria-pressed="false" aria-label="Kael Varyn: show more">
+    <div data-key="kael" class="char reveal north" tabindex="0" role="button" aria-pressed="false" aria-label="Kael Varyn: show more">
       <div class="flip">
-        <div class="face front"><img src="assets/img/kael.webp" alt="Kael Varyn" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span>
+        <div class="face front"><img src="assets/img/kael.webp" alt="Kael Varyn" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span><span class="lock-msg"></span>
           <div class="cap"><div class="eyebrow">King of the North</div><h3>Kael Varyn</h3><q>Find out what the Emperor fears.</q></div></div>
         <div class="face back"><div class="eyebrow">King of the North</div><h3>Kael Varyn</h3><p>Ruler of Varyn, the granite kingdom of snow and mountains. He speaks little and shows less. He prepared for an army, and the Emperor sent a single envoy, which to him is the most dangerous answer of all.</p><dl><dt>Age</dt><dd>30</dd><dt>Realm</dt><dd>Varyn</dd><dt>Sign</dt><dd>Black gloves he rarely takes off</dd><dt>First seen</dt><dd>Chapter II</dd></dl></div>
       </div>
     </div>
-    <div class="char reveal north" tabindex="0" role="button" aria-pressed="false" aria-label="Sebiam: show more">
+    <div data-key="sebiam" class="char reveal north" tabindex="0" role="button" aria-pressed="false" aria-label="Sebiam: show more">
       <div class="flip">
-        <div class="face front"><img src="assets/img/sebiam.webp" alt="Sebiam" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span>
+        <div class="face front"><img src="assets/img/sebiam.webp" alt="Sebiam" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span><span class="lock-msg"></span>
           <div class="cap"><div class="eyebrow">Scholar of the sacred archive</div><h3>Sebiam</h3><q>They were waiting for her.</q></div></div>
         <div class="face back"><div class="eyebrow">Scholar of the sacred archive</div><h3>Sebiam</h3><p>A scholar of the house that guards a sacred book in Varyn's holy city. One night, by candlelight, he read what no one was meant to read, and understood that the three books were never separate.</p><dl><dt>Age</dt><dd>52</dd><dt>Realm</dt><dd>Varyn</dd><dt>Sign</dt><dd>Ink-stained fingers</dd><dt>First seen</dt><dd>Chapter I</dd></dl></div>
       </div>
     </div>
-    <div class="char reveal north" tabindex="0" role="button" aria-pressed="false" aria-label="Maren: show more">
+    <div data-key="maren" class="char reveal north" tabindex="0" role="button" aria-pressed="false" aria-label="Maren: show more">
       <div class="flip">
-        <div class="face front"><img src="assets/img/maren.webp" alt="Maren" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span>
+        <div class="face front"><img src="assets/img/maren.webp" alt="Maren" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span><span class="lock-msg"></span>
           <div class="cap"><div class="eyebrow">Healer of the North</div><h3>Maren</h3><q>Sebiam… what have you done?</q></div></div>
         <div class="face back"><div class="eyebrow">Healer of the North</div><h3>Maren</h3><p>A healer from Varyn and Sebiam's wife. She asks why about everything. Now she carries a box she cannot open, south, toward an Empress she has never met.</p><dl><dt>Age</dt><dd>46</dd><dt>Realm</dt><dd>Varyn</dd><dt>Sign</dt><dd>A hand on the box at her breast</dd><dt>First seen</dt><dd>Chapter I</dd></dl></div>
       </div>
     </div>
-    <div class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Castor Vane: show more">
+    <div data-key="castor" class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Castor Vane: show more">
       <div class="flip">
-        <div class="face front"><img src="assets/img/castor.webp" alt="Castor Vane" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span>
+        <div class="face front"><img src="assets/img/castor.webp" alt="Castor Vane" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span><span class="lock-msg"></span>
           <div class="cap"><div class="eyebrow">Royal Advisor of Aurelion</div><h3>Castor Vane</h3><q>And if they mistake mercy for weakness?</q></div></div>
         <div class="face back"><div class="eyebrow">Royal Advisor of Aurelion</div><h3>Castor Vane</h3><p>The Emperor's chief advisor, who served the old Emperor before him. Never hurried, never loud, never wrong about a figure. At midnight a letter reached him that was meant for no one else.</p><dl><dt>Age</dt><dd>55</dd><dt>Realm</dt><dd>Aurelion</dd><dt>Sign</dt><dd>A gold signet ring</dd><dt>First seen</dt><dd>Chapter I</dd></dl></div>
       </div>
     </div>
-    <div class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Liora: show more">
+    <div data-key="liora" class="char reveal" tabindex="0" role="button" aria-pressed="false" aria-label="Liora: show more">
       <div class="flip">
-        <div class="face front"><img src="assets/img/liora.webp" alt="Liora" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span>
+        <div class="face front"><img src="assets/img/liora.webp" alt="Liora" loading="lazy"><div class="shine"></div><span class="hint">Turn ↻</span><span class="lock-msg"></span>
           <div class="cap"><div class="eyebrow">Handmaiden to the Empress</div><h3>Liora</h3><q>My lady, we must return before the bells.</q></div></div>
         <div class="face back"><div class="eyebrow">Handmaiden to the Empress</div><h3>Liora</h3><p>Seraphina's handmaiden and shadow, quick and clever. She loves her mistress and worries for her in equal measure, and she is the first to feel it when something in a crowd is wrong.</p><dl><dt>Realm</dt><dd>Aurelion</dd><dt>First seen</dt><dd>Chapter I</dd></dl></div>
       </div>
