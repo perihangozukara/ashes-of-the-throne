@@ -70,9 +70,9 @@
     })();
   }
   function schedule() {
-    every(crackle, 120, 900, function () { return mood === "candle" || mood === "embers" || mood === "dungeon"; });
+    // ateş çıtırtısı kapalı: Peri "tık tık" sesleri istemedi (10.12.2026)
     every(bell, 14000, 30000, function () { return mood === "gold" || mood === "sunset"; });
-    every(drip, 1800, 5200, function () { return mood === "dungeon"; });
+    every(drip, 7000, 15000, function () { return mood === "dungeon"; });
   }
 
   var MIX = { // katman: rain, wind, fire, room, drone
